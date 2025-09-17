@@ -40,12 +40,22 @@ class MotorDriver(Node):
             raise ValueError("Loop rate is required and must be non-zero.")
 
         # Initialize serial port parameters and optional debugging.
-        self.declare_parameter("serial_port", value="/dev/arduino_nano")
+        # self.declare_parameter("serial_port", value="/dev/arduino_nano")
+        # self.serial_port: str = self.get_parameter("serial_port").value
+        # self.declare_parameter("baud_rate", value=57600)
+        # self.baud_rate: int = self.get_parameter("baud_rate").value
+        # self.declare_parameter("serial_debug", value=False)
+        # self.debug_serial_cmds: bool = self.get_parameter("serial_debug").value
+        
+        # Initialize serial port parameters and optional debugging.
+        self.declare_parameter("serial_port", value="/dev/ttyUSB0")
         self.serial_port: str = self.get_parameter("serial_port").value
+        self.serial_port = "/dev/ttyUSB0"      # <--- add this line. this is a quick hack, not the best solution, but works!
         self.declare_parameter("baud_rate", value=57600)
         self.baud_rate: int = self.get_parameter("baud_rate").value
         self.declare_parameter("serial_debug", value=False)
         self.debug_serial_cmds: bool = self.get_parameter("serial_debug").value
+
 
         if self.debug_serial_cmds:
             self._logger.info("Serial debug enabled")
